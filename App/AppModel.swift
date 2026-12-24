@@ -275,10 +275,10 @@ final class AppModel: ObservableObject {
         var lines: [String] = ["九号只读寄存器扫描"]
         if let serial = state.serial { lines.append("SN: \(serial)") }
         lines.append(String(format: "板号 0x%02X · 范围 0x%02X–0x%02X · 命中 %d",
-                            scanBoard, scanStart, scanEnd, hits.count))
+                            Int(scanBoard), scanStart, scanEnd, hits.count))
         for hit in hits {
             lines.append(String(format: "板 0x%02X  寄存器 0x%02X = 0x%04X (%d)",
-                                hit.board, hit.reg, hit.value, Int(hit.value)))
+                                Int(hit.board), Int(hit.reg), Int(hit.value), Int(hit.value)))
         }
         return lines.joined(separator: "\n")
     }

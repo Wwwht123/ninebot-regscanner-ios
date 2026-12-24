@@ -179,7 +179,7 @@ struct ContentView: View {
                             Text(candidate.name)
                                 .font(.system(size: 15, weight: .semibold, design: .monospaced))
                                 .foregroundColor(ink)
-                            Text(candidate.id.uuidString.prefix(8) + "…")
+                            Text("\(candidate.id.uuidString.prefix(8))…")
                                 .font(.system(size: 11, design: .monospaced))
                                 .foregroundColor(sub)
                         }
@@ -312,7 +312,7 @@ struct ContentView: View {
                     LazyVStack(alignment: .leading, spacing: 6) {
                         ForEach(model.hits) { hit in
                             Text(String(format: "板 0x%02X  寄存器 0x%02X = 0x%04X (%d)",
-                                        hit.board, hit.reg, hit.value, Int(hit.value)))
+                                        Int(hit.board), Int(hit.reg), Int(hit.value), Int(hit.value)))
                                 .font(.system(size: 12, design: .monospaced))
                                 .foregroundColor(ink.opacity(0.92))
                                 .frame(maxWidth: .infinity, alignment: .leading)
